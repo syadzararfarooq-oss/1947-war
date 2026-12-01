@@ -132,7 +132,18 @@ Each map needs: player/enemy spawn zones, playable boundary, navmesh/path valida
 19. **Runway Defence** — protect Flight Command Centre from AI air raids using anti-air units and interceptors. Unlock: Skyguard Interceptor.
 20. **Trident Finale** — combined-arms finale: capture three command beacons and hold the central objective. Unlock: full India roster and skirmish mode.
 
-## 6. Mission specification template
+## 6. Mission length and pacing standard
+**All 20 missions target 15–20 minutes of active gameplay each.** Briefing, loading and results screens are excluded.
+
+Recommended pacing for each mission (tune to its objectives; do not force players to wait):
+- Opening and reconnaissance: 2–3 minutes.
+- Initial economy, base setup or first objective: 4–5 minutes.
+- Main objective contest, enemy response and reinforcements: 5–7 minutes.
+- Final objective, extraction/hold or decisive encounter: 3–5 minutes.
+
+Mission designers must create meaningful play throughout the full duration using objective stages, resource decisions, enemy waves, reinforcement timing and map traversal. Do not pad missions with idle timers. Do not rely on a countdown alone to create length. Optional objectives add rewards/challenge but are not required to meet the target. Tutorial missions also follow the 15–20 minute target while teaching controls in manageable steps. At normal difficulty, QA should record actual completion times and tune each mission so a competent first-time player generally completes it within the target window.
+
+## 7. Mission specification template
 Every mission must include:
 - Briefing screen and faction commander voice line.
 - Map, weather/lighting preset, spawn positions and AI difficulty.
@@ -142,7 +153,7 @@ Every mission must include:
 - Completion summary, medal/rating and next-mission unlock.
 - Save checkpoint before mission launch and campaign progress after completion.
 
-## 7. Air Force system checklist
+## 8. Air Force system checklist
 - Aircraft production queue and resource costs.
 - Hangar capacity, take-off/return animation and rearm cooldown.
 - Recon reveal duration and minimap fog-of-war integration.
@@ -153,5 +164,5 @@ Every mission must include:
 - AI can build, use and counter aircraft fairly.
 - Performance fallback: reduced aircraft particles, shadows and simultaneous active aircraft on low-end devices.
 
-## 8. Completion criteria
+## 9. Completion criteria
 This is the content design specification, not proof that the missions or assets are already implemented. Each roster entry needs a working prefab/model, stats, UI icon, audio, production/build logic and tests. Each map and mission needs to be built and play-tested in Unity. The game is complete only after all 20 missions, both faction rosters, Air Force systems, save/progression, Android build and target-device QA pass. Never label a feature complete based only on this document.
