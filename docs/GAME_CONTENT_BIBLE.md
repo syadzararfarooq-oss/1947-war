@@ -38,32 +38,25 @@ Use fictionalized, non-technical weapon categories: infantry rifle, support weap
 
 ## Maps
 Initial map pack:
-1. Training Grounds — small, symmetric tutorial map with safe build area.
-2. Desert Crossing — open desert, resource nodes and limited cover.
-3. River Valley — bridges, river crossings and elevated terrain.
-4. Mountain Pass — narrow routes, ridgelines and chokepoints.
-5. Urban District — streets, blocks, destructible/blocked routes and capture points.
-6. Border Outpost — asymmetric campaign map with multiple objectives.
+1. Training Basin — symmetric tutorial arena with safe build areas.
+2. Saffron Dunes — desert, supply caches and rock cover.
+3. Green River Valley — bridges and alternate crossings.
+4. Twin Peaks Pass — mountain lanes and ridgelines.
+5. Old City Grid — urban blocks, alleys and capture zones.
+6. Dustline Airfield — fictional airbase objectives and hangars.
+7. Salt Flats Relay — radar outposts and separated resource points.
+8. Frontier Citadel — large finale map with multiple objectives.
 Each map needs a minimap, navigation bounds, spawn points, resource nodes, cover/obstacle placement, objective markers, AI navigation validation and mobile performance budget. Maps are fictional composites, not exact operational maps of real locations.
 
 ## Base building and economy
 Resources: Supplies and Power. Structures: Command HQ, Generator, Supply Depot, Barracks, Vehicle Factory, Radar Station, Repair Bay and defensive turret. Building requires placement validation, build radius, cost, construction time, health, selection UI and destruction state. Prevent placement overlap and out-of-bounds placement.
 
 ## Campaign and missions
-### Pakistan campaign (fictional)
-1. First Command — learn camera, selection and movement.
-2. Secure the Depot — capture and defend supply points.
-3. Desert Relay — establish power and protect a convoy.
-4. Valley Watch — hold multiple objectives.
-5. Outpost Recovery — rebuild a damaged base and repel AI waves.
-6. Final Push — combined-arms objective mission.
-### India campaign (fictional)
-1. New Orders — learn camera, selection and movement.
-2. Supply Route — secure resource points.
-3. Hilltop Relay — establish radar coverage and defend positions.
-4. River Crossing — control bridge objectives.
-5. City Sector — clear and hold strategic capture zones.
-6. Final Stand — combined-arms objective mission.
+### Campaign scope
+- Pakistan campaign: 10 missions.
+- India campaign: 10 missions.
+- Total: 20 missions, with briefings, primary/optional objectives, failure/success conditions, unlocks and progression.
+- Full mission list and faction-specific unit names: [FACTIONS_AIR_FORCE_AND_20_MISSIONS.md](FACTIONS_AIR_FORCE_AND_20_MISSIONS.md).
 Missions should be fictional, objective-led and designed around gameplay challenges, not real-world political claims. Include difficulty levels, optional objectives, briefing, success/failure conditions and unlock rewards.
 
 ## AI opponent
@@ -91,5 +84,5 @@ Create original UI sounds, faction themes, ambient map audio, unit acknowledgeme
 2. Economy/base: resources, construction, production queues and minimap.
 3. Factions/roster: faction visuals, infantry, vehicles, artillery and aircraft.
 4. Combat/AI: attacks, counters, effects, AI economy and waves.
-5. Maps/campaign: six maps, twelve campaign missions, objectives, saves and progression.
+5. Maps/campaign: eight maps, twenty campaign missions, objectives, saves and progression.
 6. Polish/release: UI/audio, optimization, Android build, device QA and release documentation.
