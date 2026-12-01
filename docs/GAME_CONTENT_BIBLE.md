@@ -102,3 +102,26 @@ Create original UI sounds, faction themes, ambient map audio, unit acknowledgeme
 4. Combat/AI: attacks, counters, effects, AI economy and waves.
 5. Maps/campaign: eight maps, forty campaign missions, objectives, saves and progression.
 6. Polish/release: UI/audio, optimization, Android build, device QA and release documentation.
+
+## Special Forces and elite units
+Special Forces are rare, expensive, high-value RTS units with faction-specific visual identity, voice lines, animations and balanced, cooldown-based abilities. Their abilities are fictional gameplay effects, not representations or instructions for real-world special-operations procedures.
+
+### Pakistan faction
+- **SSG Commando Squad** — elite ground infantry; signature game ability: *Veteran's Focus*, a short-duration accuracy/steadiness bonus with a visible cooldown.
+- **SSG Scout Team** — specialist reconnaissance role; signature game ability: *Sector Scan*, briefly reveals a limited area of the game map.
+- Pakistan elite-unit radio acknowledgements and commander responses use Urdu.
+
+### India faction
+- **Para SF Squad** — elite ground infantry; signature game ability: *Rapid Muster*, a short-duration movement/redeployment bonus within the game map.
+- **MARCOS Team** — elite coastal/amphibious-themed unit for fictional coastal scenarios; signature game ability: *Coastal Mobility*, a temporary movement bonus on designated water-edge terrain.
+- **NSG Response Team** — elite urban-response unit for fictional city missions; signature game ability: *Shielded Advance*, a brief defensive bonus while moving.
+- Indian elite-unit radio acknowledgements and commander responses use Hindi.
+
+### Shared elite-unit gameplay rules
+- Elite units are limited by a high resource cost, longer production time, low squad cap and meaningful counters; they must not replace standard infantry.
+- Each unit has a distinctive but readable silhouette, faction uniform palette, shoulder insignia, portrait, selection ring, movement/attack animations, ability VFX, cooldown UI and original voice lines.
+- Abilities are activated by a touch button or supported Urdu/Hindi voice command, such as "SSG team ko select karo", "Para SF ki ability activate karo" or "Special Forces ko defend par lagao".
+- Voice commands must resolve only to owned, visible, valid in-game units and objectives. If multiple teams match, ask the player to select the intended squad.
+- Use abstract game effects only: temporary concealment from game AI, short map reveal, temporary movement/defence/accuracy modifiers and scripted objective interactions. Do not encode real-world infiltration, breaching, sabotage, targeting or weapons-use procedures.
+- All elite abilities need cooldowns, counters, clear telegraphing, accessibility settings and balance tests in both campaigns.
+
