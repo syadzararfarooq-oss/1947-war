@@ -9,6 +9,10 @@ A mobile-first fictional real-time strategy game inspired by classic base-buildi
 - Controls: touch selection and tap-to-move
 - Initial playable factions: Pakistan and India as fictional game factions
 
+## Game design
+- [Full Game Content Bible](docs/GAME_CONTENT_BIBLE.md): faction identities, uniforms, unit roster, fictionalized weapons and artillery, maps, base building, AI, and both campaign outlines.
+- [Project Plan](docs/PROJECT_PLAN.md): architecture, development phases and delivery principles.
+
 ## Phase 1 — RTS foundation
 - [x] Repository initialized with architecture and prototype scripts
 - [x] Team identity and unit movement model
@@ -18,11 +22,11 @@ A mobile-first fictional real-time strategy game inspired by classic base-buildi
 - [ ] Device profiling and playtest
 
 ## Planned phases
-1. RTS foundation: camera, selection, movement, basic combat
+1. RTS foundation: camera, selection, movement, health and basic combat
 2. Base building, resources and production queues
-3. Faction unit rosters and balancing
-4. AI skirmish opponent and objectives
-5. UI, audio, tutorial and campaign
+3. Faction unit rosters, visual identity and balancing
+4. AI skirmish opponent and combat objectives
+5. Maps, campaign missions, UI, audio and progression
 6. Android optimization, QA and release
 
-Source scaffolding is committed. A verified APK requires Unity scene setup, Android build and device testing. No APK is claimed yet.
+Source scaffolding and the initial game content specification are committed. A verified APK requires Unity scene setup, Android build and device testing. No APK is claimed until those checks pass.
