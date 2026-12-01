@@ -94,17 +94,26 @@ Air Force structures: Flight Command Centre (aircraft production), Forward Air P
 - Artillery requires deployment time and has a visible warning marker so players can react.
 - No real-world weapon specifications, ballistic calculations, target coordinates or operational tactics.
 
-## 4. Map pack — eight fictional battlefields
-1. **Training Basin** — tutorial arena; mirrored bases, safe build zones and simple routes.
-2. **Saffron Dunes** — broad desert map; scattered supply caches and rock cover.
-3. **Green River Valley** — river divides the map; bridges and alternate crossing points.
-4. **Twin Peaks Pass** — mountain lanes, ridgelines and limited vehicle routes.
-5. **Old City Grid** — compact urban blocks, alleys and capture zones.
-6. **Dustline Airfield** — fictional airbase map with runway-like visual set pieces, hangar objectives and radar tower; all aircraft interactions remain abstract game mechanics.
-7. **Salt Flats Relay** — open terrain with radar outposts and separated resource points.
-8. **Frontier Citadel** — large final map with multiple bases, neutral objectives and several approach lanes.
+## 4. Map pack — eight geographically grounded campaign regions
+1. **Indus Plains Training Ground** — tutorial arena in a stylized Indus plain setting; mirrored bases, safe build zones and simple routes.
+2. **Thar Desert Frontier** — broad desert setting inspired by the real Thar region; scattered supply caches and rock cover.
+3. **Indus River Valley** — river and floodplain setting; bridges and alternate crossing points.
+4. **Northern Mountain Pass** — stylized Himalayan/Karakoram foothill terrain; mountain lanes and limited vehicle routes.
+5. **Punjab City District** — fictional urban district inspired by regional architecture; compact blocks, alleys and capture zones.
+6. **Western Coastal Airfield** — fictional airbase setting on a geographically grounded Arabian Sea coastal region; hangar objectives and radar tower remain fictional game mechanics.
+7. **Rann Salt Flats** — open salt-flat terrain inspired by the Rann of Kutch; neutral relay objectives and separated resource points.
+8. **Ganges–Brahmaputra Delta** — large final map inspired by delta waterways and lowlands, with multiple bases, neutral objectives and several approach lanes.
 
-Each map needs: player/enemy spawn zones, playable boundary, navmesh/path validation, 2–4 resource locations, cover and obstacles, capture objectives, minimap, ambient audio, performance budget and mission scripting. Maps are fictional composites, not accurate maps of real places or borders.
+Each playable map needs: player/enemy spawn zones, playable boundary, navmesh/path validation, 2–4 resource locations, cover and obstacles, capture objectives, minimap, ambient audio, performance budget and mission scripting. The campaign world geography must be accurate at strategic scale; individual battlefields are fictional layouts placed within recognizable real regions.
+
+## Geographic map accuracy — Pakistan and India
+- The campaign world map must use a geographically accurate outline of Pakistan and India, with recognizable coastlines, major terrain regions, mountain ranges, deserts and river systems. Do not use a made-up continent or fictional national outlines.
+- Show recognizable physical geography at a strategic-game scale: the Indus river system and its plains, the Thar Desert, the Himalayan and Karakoram mountain regions, the northern highlands, the Arabian Sea coastline, the Rann of Kutch region, the Indo-Gangetic plains and the Ganges–Brahmaputra delta.
+- Add major cities and broad regional labels as map landmarks where appropriate; use accurate public geographic data and a consistent map projection. Keep labels readable on mobile.
+- Depict international boundaries carefully and neutrally. Where borders or territorial status are disputed, use a clearly marked neutral/disputed-area treatment rather than presenting a contested claim as universally settled.
+- Campaign missions should be placed in recognizable real geographic regions, but individual battlefields, bases, objectives and enemy positions are fictional gameplay layouts. Do not reproduce sensitive facility layouts, current military installations, live troop positions or operationally useful targeting detail.
+- Mission maps may simplify terrain for performance and fair RTS play, but must preserve the region's recognizable broad geography. The world map is geographically grounded; gameplay scenarios remain fictional and balanced.
+- Use licensed/open geographic datasets and record the dataset, attribution, licence and map-projection details in the project documentation before shipping.
 
 ## 5. Forty campaign missions
 
