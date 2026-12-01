@@ -59,6 +59,13 @@ Resources: Supplies and Power. Structures: Command HQ, Generator, Supply Depot, 
 - Full mission list and faction-specific unit names: [FACTIONS_AIR_FORCE_AND_20_MISSIONS.md](FACTIONS_AIR_FORCE_AND_20_MISSIONS.md).
 Missions should be fictional, objective-led and designed around gameplay challenges, not real-world political claims. Include difficulty levels, optional objectives, briefing, success/failure conditions and unlock rewards.
 
+## Mission length and pacing standard
+- Every one of the 20 campaign missions has a target of **15–20 minutes of active gameplay**. Briefing, loading screens and post-mission results do not count toward this target.
+- Use a flexible pacing arc: 2–3 minutes for opening/scouting and initial orders; 4–5 minutes for economy, base setup or first objective; 5–7 minutes for the main contest and enemy response; and 3–5 minutes for the final objective, extraction/hold or end-state. These are tuning guides, not forced timers.
+- Each mission must have enough meaningful objectives, enemy waves, reinforcements, travel distance and strategic decisions to reach the target without artificial waiting. Avoid long idle periods and avoid making a hard countdown the only source of duration.
+- Tutorial missions must teach controls in short steps while still providing a complete 15–20 minute mission. Optional objectives can add challenge but must not be required to reach the target duration.
+- Play-test each mission at normal difficulty; tune AI wave intervals, build times, resource availability and objective capture/hold times so a competent first-time player generally finishes in 15–20 minutes. Record actual median completion time during QA.
+
 ## AI opponent
 Implement staged AI: gather resources, build economy, produce counters, defend HQ, scout and attack on a readable cadence. Difficulty changes decision delay, resource efficiency and unit composition within fair limits. AI must not cheat by seeing hidden player units.
 
