@@ -21,13 +21,13 @@ Touch-first top-down/isometric RTS: gather resources, construct a base, produce 
 Resource nodes, harvesters, headquarters, power, production buildings, placement validation and queues.
 
 ## Phase 3 — Unit roster
-Fictionalized faction rosters, infantry/vehicle/air roles, costs, counters and upgrades.
+Fictionalized faction rosters, infantry/vehicle/air roles, costs, counters and upgrades; add elite Special Forces units (Pakistan SSG; India Para SF, MARCOS and NSG) with unique uniforms, animations, voice lines and balanced abstract abilities.
 
 ## Phase 4 — Opponent AI
 Difficulty profiles, scouting, economy, attack waves and readable telegraphing.
 
 ## Phase 5 — Campaign and UX
-Tutorial, mission objectives, save/load, audio, settings and accessibility.
+Tutorial, mission objectives, save/load, audio, settings and accessibility; integrate Special Forces selection and ability controls with touch and Urdu/Hindi voice commands.
 
 ## Phase 6 — Android release
 Performance budgets, memory profiling, device QA, store assets and release build.
