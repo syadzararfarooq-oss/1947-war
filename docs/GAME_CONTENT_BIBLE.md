@@ -53,14 +53,14 @@ Resources: Supplies and Power. Structures: Command HQ, Generator, Supply Depot, 
 
 ## Campaign and missions
 ### Campaign scope
-- Pakistan campaign: 10 missions.
-- India campaign: 10 missions.
-- Total: 20 missions, with briefings, primary/optional objectives, failure/success conditions, unlocks and progression.
+- Pakistan campaign: 20 missions.
+- India campaign: 20 missions.
+- Total: 40 missions, with separate faction campaigns, briefings, primary/optional objectives, failure/success conditions, unlocks and progression.
 - Full mission list and faction-specific unit names: [FACTIONS_AIR_FORCE_AND_20_MISSIONS.md](FACTIONS_AIR_FORCE_AND_20_MISSIONS.md).
 Missions should be fictional, objective-led and designed around gameplay challenges, not real-world political claims. Include difficulty levels, optional objectives, briefing, success/failure conditions and unlock rewards.
 
 ## Mission length and pacing standard
-- Every one of the 20 campaign missions has a target of **15–20 minutes of active gameplay**. Briefing, loading screens and post-mission results do not count toward this target.
+- Every one of the 40 campaign missions has a target of **15–20 minutes of active gameplay**. Briefing, loading screens and post-mission results do not count toward this target.
 - Use a flexible pacing arc: 2–3 minutes for opening/scouting and initial orders; 4–5 minutes for economy, base setup or first objective; 5–7 minutes for the main contest and enemy response; and 3–5 minutes for the final objective, extraction/hold or end-state. These are tuning guides, not forced timers.
 - Each mission must have enough meaningful objectives, enemy waves, reinforcements, travel distance and strategic decisions to reach the target without artificial waiting. Avoid long idle periods and avoid making a hard countdown the only source of duration.
 - Tutorial missions must teach controls in short steps while still providing a complete 15–20 minute mission. Optional objectives can add challenge but must not be required to reach the target duration.
@@ -91,5 +91,5 @@ Create original UI sounds, faction themes, ambient map audio, unit acknowledgeme
 2. Economy/base: resources, construction, production queues and minimap.
 3. Factions/roster: faction visuals, infantry, vehicles, artillery and aircraft.
 4. Combat/AI: attacks, counters, effects, AI economy and waves.
-5. Maps/campaign: eight maps, twenty campaign missions, objectives, saves and progression.
+5. Maps/campaign: eight maps, forty campaign missions, objectives, saves and progression.
 6. Polish/release: UI/audio, optimization, Android build, device QA and release documentation.
