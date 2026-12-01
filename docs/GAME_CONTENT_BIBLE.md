@@ -48,6 +48,15 @@ Initial map pack:
 8. Frontier Citadel — large finale map with multiple objectives.
 Each map needs a minimap, navigation bounds, spawn points, resource nodes, cover/obstacle placement, objective markers, AI navigation validation and mobile performance budget. Maps are fictional composites, not exact operational maps of real locations.
 
+## Geographic map accuracy — Pakistan and India
+- The campaign world map must use a geographically accurate outline of Pakistan and India, with recognizable coastlines, major terrain regions, mountain ranges, deserts and river systems. Do not use a made-up continent or fictional national outlines.
+- Show recognizable physical geography at a strategic-game scale: the Indus river system and its plains, the Thar Desert, the Himalayan and Karakoram mountain regions, the northern highlands, the Arabian Sea coastline, the Rann of Kutch region, the Indo-Gangetic plains and the Ganges–Brahmaputra delta.
+- Add major cities and broad regional labels as map landmarks where appropriate; use accurate public geographic data and a consistent map projection. Keep labels readable on mobile.
+- Depict international boundaries carefully and neutrally. Where borders or territorial status are disputed, use a clearly marked neutral/disputed-area treatment rather than presenting a contested claim as universally settled.
+- Campaign missions should be placed in recognizable real geographic regions, but individual battlefields, bases, objectives and enemy positions are fictional gameplay layouts. Do not reproduce sensitive facility layouts, current military installations, live troop positions or operationally useful targeting detail.
+- Mission maps may simplify terrain for performance and fair RTS play, but must preserve the region's recognizable broad geography. The world map is geographically grounded; gameplay scenarios remain fictional and balanced.
+- Use licensed/open geographic datasets and record the dataset, attribution, licence and map-projection details in the project documentation before shipping.
+
 ## Base building and economy
 Resources: Supplies and Power. Structures: Command HQ, Generator, Supply Depot, Barracks, Vehicle Factory, Radar Station, Repair Bay and defensive turret. Building requires placement validation, build radius, cost, construction time, health, selection UI and destruction state. Prevent placement overlap and out-of-bounds placement.
 
