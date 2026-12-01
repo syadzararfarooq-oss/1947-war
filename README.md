@@ -11,6 +11,7 @@ A mobile-first fictional real-time strategy game inspired by classic base-buildi
 
 ## Game design
 - [Full Game Content Bible](docs/GAME_CONTENT_BIBLE.md): faction identities, uniforms, unit roster, fictionalized weapons and artillery, maps, base building, AI, and both campaign outlines.
+- [40-Mission Campaign & Faction Rosters](docs/FACTIONS_AIR_FORCE_AND_20_MISSIONS.md): 20 Pakistan missions + 20 India missions; each targets 15–20 minutes of active gameplay.
 - [Project Plan](docs/PROJECT_PLAN.md): architecture, development phases and delivery principles.
 
 ## Phase 1 — RTS foundation
