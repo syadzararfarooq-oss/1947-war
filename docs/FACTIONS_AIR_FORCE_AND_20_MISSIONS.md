@@ -1,4 +1,4 @@
-# 1947 WAR — Faction Rosters, Air Forces & 20-Mission Campaign
+# 1947 WAR — Faction Rosters, Air Forces & 40-Mission Campaign
 
 This document locks the initial content scope for the fictional, alternate-history RTS. Pakistan and India are playable game factions. All equipment, aircraft, weapon categories, unit statistics and battle locations are fictionalized game abstractions. They are not intended to represent real inventories, real capabilities, or real-world operational plans.
 
@@ -106,34 +106,54 @@ Air Force structures: Flight Command Centre (aircraft production), Forward Air P
 
 Each map needs: player/enemy spawn zones, playable boundary, navmesh/path validation, 2–4 resource locations, cover and obstacles, capture objectives, minimap, ambient audio, performance budget and mission scripting. Maps are fictional composites, not accurate maps of real places or borders.
 
-## 5. Twenty campaign missions
+## 5. Forty campaign missions
 
-### Pakistan campaign — missions 1–10
+### Pakistan campaign — missions 1–20
 1. **First Orders** — tutorial: camera, select, move and rally units. Unlock: Green Shield Rifle Squad.
 2. **Supply Lines** — capture two supply caches and defend a depot. Unlock: Sandcat Scout Team.
 3. **Desert Relay** — restore three power nodes while protecting engineers. Unlock: Sapper Engineer Team.
 4. **Hold the Valley** — control two bridges and survive timed AI waves. Unlock: Badger Scout Car.
 5. **Broken Convoy** — escort a friendly supply convoy across Saffron Dunes. Unlock: Dune Armoured Carrier.
 6. **Citadel Repairs** — rebuild a damaged base, repair structures and hold the HQ. Unlock: Ironclad Repair Vehicle.
-7. **Thunder Ridge** — deploy artillery to defend marked objective zones against fictional AI waves. Unlock: Thunder Field Gun.
-8. **Eyes Above** — use reconnaissance aircraft to reveal map sectors and locate signal beacons. Unlock: Shaheen-Eye Recon Drone.
-9. **Airfield Shield** — protect the Sky Command Centre from AI air raids using anti-air units and interceptors. Unlock: Thunderbolt Interceptor.
-10. **Frontier Finale** — combined-arms finale: capture three command beacons and hold the central objective. Unlock: full Pakistan roster and skirmish mode.
+7. **Thunder Ridge** — defend marked objective zones against fictional AI waves. Unlock: Thunder Field Gun.
+8. **Eyes Above** — reveal map sectors and locate signal beacons. Unlock: Shaheen-Eye Recon Drone.
+9. **Airfield Shield** — protect the Sky Command Centre from AI air raids. Unlock: Thunderbolt Interceptor.
+10. **Frontier Finale** — capture three command beacons and hold the central objective. Unlock: Pakistan starter roster and skirmish mode.
+11. **Signal in the Sand** — Secure two remote relay sites and keep the supply route open. Unlock: Frontier Support Team.
+12. **Broken Bridge** — Restore a crossing and escort engineers while defending the work zone. Unlock: Medic Support Team.
+13. **Armoured Advance** — Coordinate transports and armour to capture three supply checkpoints. Unlock: Shaheen Main Battle Tank.
+14. **Silent Watch** — Find hidden signal beacons with scouts and protect a radar truck. Unlock: Sentinel Radar Truck.
+15. **Wings of Support** — Defend forward pads and complete timed reconnaissance/support-aircraft objectives. Unlock: Falcon Scout Helicopter.
+16. **Storm Warning** — Hold marked zones through escalating fictional AI waves and use support abilities. Unlock: Sandstorm Rocket Carrier.
+17. **The Long Repair** — Recover a damaged outpost, protect repair crews and restore its command systems. Unlock: Ridgeback Mobile Artillery.
+18. **Skyline Defence** — Protect the base from aircraft incursions with layered anti-air and escort support. Unlock: Skyshield Air Defence Plane.
+19. **Three Beacons** — Capture three separated command beacons while managing resources and reinforcements. Unlock: advanced Pakistan support roster.
+20. **Citadel: Last Stand** — Secure the citadel through multiple objective stages and hold the command zone. Unlock: Pakistan campaign completion.
 
-### India campaign — missions 11–20
-11. **New Command** — tutorial: camera, select, move and rally units. Unlock: Saffron Guard Rifle Squad.
-12. **Secure the Stores** — capture two supply caches and defend a resource depot. Unlock: Cheetah Scout Team.
-13. **Hilltop Signals** — activate three relay towers while protecting engineers. Unlock: Pioneer Engineer Team.
-14. **River Watch** — control bridge objectives and survive timed AI waves. Unlock: Lynx Recon Vehicle.
-15. **City Evacuation** — escort a neutral convoy through Old City Grid; protect marked civilian-safe zones. Unlock: Garuda Armoured Carrier.
-16. **Forge and Fortify** — rebuild a damaged base, repair structures and hold the HQ. Unlock: Forge Repair Vehicle.
-17. **Ghatak Line** — deploy artillery to defend marked objective zones against fictional AI waves. Unlock: Agni Field Gun.
-18. **Skyward Recon** — use reconnaissance aircraft to reveal map sectors and locate signal beacons. Unlock: Garuda-Eye Recon Drone.
-19. **Runway Defence** — protect Flight Command Centre from AI air raids using anti-air units and interceptors. Unlock: Skyguard Interceptor.
-20. **Trident Finale** — combined-arms finale: capture three command beacons and hold the central objective. Unlock: full India roster and skirmish mode.
+### India campaign — missions 1–20
+1. **New Command** — tutorial: camera, select, move and rally units. Unlock: Saffron Guard Rifle Squad.
+2. **Secure the Stores** — capture two supply caches and defend a resource depot. Unlock: Cheetah Scout Team.
+3. **Hilltop Signals** — activate three relay towers while protecting engineers. Unlock: Pioneer Engineer Team.
+4. **River Watch** — control bridge objectives and survive timed AI waves. Unlock: Lynx Recon Vehicle.
+5. **City Evacuation** — escort a neutral convoy through Old City Grid and protect civilian-safe zones. Unlock: Garuda Armoured Carrier.
+6. **Forge and Fortify** — rebuild a damaged base, repair structures and hold the HQ. Unlock: Forge Repair Vehicle.
+7. **Ghatak Line** — defend marked objective zones against fictional AI waves. Unlock: Agni Field Gun.
+8. **Skyward Recon** — reveal map sectors and locate signal beacons. Unlock: Garuda-Eye Recon Drone.
+9. **Runway Defence** — protect Flight Command Centre from AI air raids. Unlock: Skyguard Interceptor.
+10. **Trident Finale** — capture three command beacons and hold the central objective. Unlock: India starter roster and skirmish mode.
+11. **Signal at Dawn** — Secure two remote relay sites and keep the supply route open. Unlock: Vajra Support Team.
+12. **Bridgeworks** — Restore a crossing and escort engineers while defending the work zone. Unlock: Field Medic Team.
+13. **Steel Corridor** — Coordinate transports and armour to capture three supply checkpoints. Unlock: Arjunite Main Battle Tank.
+14. **Eyes on the Ridge** — Find hidden signal beacons with scouts and protect a radar truck. Unlock: Watchtower Radar Truck.
+15. **Air Cover** — Defend forward pads and complete timed reconnaissance/support-aircraft objectives. Unlock: Cheetah Scout Helicopter.
+16. **Monsoon Front** — Hold marked zones through escalating fictional AI waves and use support abilities. Unlock: Monsoon Rocket Carrier.
+17. **Repair the Line** — Recover a damaged outpost, protect repair crews and restore its command systems. Unlock: Ghatak Mobile Artillery.
+18. **Skyline Patrol** — Protect the base from aircraft incursions with layered anti-air and escort support. Unlock: Aakash Escort Aircraft.
+19. **Three Towers** — Capture three separated command beacons while managing resources and reinforcements. Unlock: advanced India support roster.
+20. **Trident: Final Hour** — Secure the fortress through multiple objective stages and hold the command zone. Unlock: India campaign completion.
 
 ## 6. Mission length and pacing standard
-**All 20 missions target 15–20 minutes of active gameplay each.** Briefing, loading and results screens are excluded.
+**All 40 missions (20 Pakistan + 20 India) target 15–20 minutes of active gameplay each.** Briefing, loading and results screens are excluded.
 
 Recommended pacing for each mission (tune to its objectives; do not force players to wait):
 - Opening and reconnaissance: 2–3 minutes.
@@ -165,4 +185,4 @@ Every mission must include:
 - Performance fallback: reduced aircraft particles, shadows and simultaneous active aircraft on low-end devices.
 
 ## 9. Completion criteria
-This is the content design specification, not proof that the missions or assets are already implemented. Each roster entry needs a working prefab/model, stats, UI icon, audio, production/build logic and tests. Each map and mission needs to be built and play-tested in Unity. The game is complete only after all 20 missions, both faction rosters, Air Force systems, save/progression, Android build and target-device QA pass. Never label a feature complete based only on this document.
+This is the content design specification, not proof that the missions or assets are already implemented. Each roster entry needs a working prefab/model, stats, UI icon, audio, production/build logic and tests. Each map and mission needs to be built and play-tested in Unity. The game is complete only after all 40 missions, both faction rosters, Air Force systems, save/progression, Android build and target-device QA pass. Never label a feature complete based only on this document.
