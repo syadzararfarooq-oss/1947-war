@@ -27,3 +27,7 @@ After a successful run, open the run in **Actions**, scroll to **Artifacts**, an
 - The first run may expose Unity import, package, script compiler, Android SDK, or build-setting errors. Fix those from the actual log and rerun.
 - A successful CI build is not the same as device QA. Install and test the APK on the target Redmi A5 before release.
 - The project currently creates its Skirmish prototype scene through the Unity Editor menu **1947 WAR → Setup Skirmish Prototype Scene**. That generated scene must exist in the checked-out workspace before a player build is considered playable. The CI workflow does not fabricate or commit a scene.
+
+
+## Automated scene and player build entry point
+The CI workflow calls `War1947.EditorTools.SkirmishAndroidBuild.BuildAndroid`. This editor entry point creates the prototype scene if it is absent, registers it in Build Settings, selects ARM64, and invokes Unity's Android `BuildPipeline.BuildPlayer`. It throws a build failure when Unity reports anything other than `Succeeded`. This makes the intended scene and output path explicit; it still requires a valid Unity license and a successful real Unity run.
