@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -26,6 +27,7 @@ namespace War1947.SaveSystem
 
         private float sessionElapsedSeconds;
         private SaveFile pendingLoad;
+        private Coroutine restoreRoutine;
         public static SaveGameManager Instance => instance;
         public float SessionElapsedSeconds => sessionElapsedSeconds;
 
@@ -115,6 +117,21 @@ namespace War1947.SaveSystem
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (pendingLoad == null || scene.name != pendingLoad.sceneName) return;
+            if (restoreRoutine != null) StopCoroutine(restoreRoutine);
+            restoreRoutine = StartCoroutine(RestoreAfterSceneInitialization(scene.name));
+        }
+
+        // SceneManager.sceneLoaded fires before scene objects have completed Start().
+        // Wait one frame so scene bootstraps can create their runtime objects first.
+        private IEnumerator RestoreAfterSceneInitialization(string sceneName)
+        {
+            yield return null;
+            if (pendingLoad == null || SceneManager.GetActiveScene().name != sceneName || pendingLoad.sceneName != sceneName)
+            {
+                restoreRoutine = null;
+                yield break;
+            }
+
             Dictionary<string, IGameSaveParticipant> participants = new Dictionary<string, IGameSaveParticipant>();
             MonoBehaviour[] behaviours = FindObjectsOfType<MonoBehaviour>(true);
             foreach (MonoBehaviour behaviour in behaviours)
@@ -132,6 +149,7 @@ namespace War1947.SaveSystem
             }
             sessionElapsedSeconds = pendingLoad.sessionElapsedSeconds;
             pendingLoad = null;
+            restoreRoutine = null;
         }
 
         private static bool IsValidSlot(int slot) => slot >= 1 && slot <= SlotCount;
