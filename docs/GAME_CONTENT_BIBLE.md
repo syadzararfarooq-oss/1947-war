@@ -145,3 +145,13 @@ Engineers are dedicated, lightly protected support units for construction suppor
 - Touch controls and Urdu/Hindi voice commands both support: select Engineers, capture the selected eligible building, repair selected friendly structure, cancel interaction. Voice orders must validate ownership, range and target eligibility; ambiguous targets require a player choice.
 - All capture/repair interactions are fictional game mechanics and do not represent real-world engineering, intrusion or sabotage instructions.
 
+
+
+## Global Skirmish and Alliance Mode
+Global Skirmish is a separate customizable match mode alongside the Pakistan and India story campaigns. Its long-term country directory target is 195 country entries. A directory entry is not automatically a fully playable army: country identity metadata, roster completeness, source verification, assets, localization and balance status must be shown transparently. Initial playable content remains Pakistan and India; additional countries are added in staged, tested faction packs.
+
+Players can select countries for either side, assign countries to teams, create alliances, appoint an alliance leader, and play 1v1, 2v2, 3v3, 4v4 or other tested custom team sizes. Optional alliance rules include shared map vision, capped resource transfers, AI ally support requests and custom diplomacy. Betrayal/free-for-all conversion is an optional custom-match rule, disabled by default. Solo vs AI remains the offline baseline; multiplayer is not advertised until networking and QA are complete.
+
+Default victory is destruction of the opposing team's designated Main Command Centre(s). All team members share the victory condition. Custom matches may use objective-based victory or time limits. Match setup includes map, teams, AI difficulty, starting resources, fog of war, weather/lighting presets, unit cap and alliance rules.
+
+All country-themed battles are fictional game scenarios. Country identity and any publicly documented equipment references must be sourced and represented respectfully. Unit stats and combat effects remain fictional balance abstractions; no real-world operational plans, current troop positions, sensitive facility layouts, targeting data or nuclear launch mechanics are included. See [Global Skirmish & Alliance Mode](GLOBAL_SKIRMISH_AND_ALLIANCE_MODE.md) for the full specification and staged acceptance gates.
