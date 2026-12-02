@@ -17,6 +17,10 @@ namespace War1947.Units
 
         private void Awake()
         {
+            // Units use UnitSelectable as their single faction source; buildings may keep
+            // the serialized team because they do not require a selection component.
+            UnitSelectable selectable = GetComponent<UnitSelectable>();
+            if (selectable != null) team = selectable.Team;
             CurrentHealth = Mathf.Max(1f, maxHealth);
         }
 
