@@ -1,0 +1,55 @@
+name: Unity Android Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - "Assets/**"
+      - "Packages/**"
+      - "ProjectSettings/**"
+      - ".github/workflows/unity-android-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  android-build:
+    name: Compile and build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Validate Unity license secret
+        shell: bash
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -z "$UNITY_LICENSE" ]; then
+            echo "::error::Missing UNITY_LICENSE repository secret. Add a valid Unity Personal/Plus/Pro license activation file in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Build Android project
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          targetPlatform: Android
+          unityVersion: 2022.3.62f1
+          buildName: 1947-WAR
+          buildsPath: build
+          buildMethod: UnityEditor.BuildPipeline.BuildPlayer
+          allowDirtyBuild: true
+
+      - name: Upload Android build output
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 1947-WAR-Android
+          path: build
+          if-no-files-found: error
+          retention-days: 14
