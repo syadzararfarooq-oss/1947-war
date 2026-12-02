@@ -114,6 +114,7 @@ namespace War1947.Skirmish
             gameCamera.fieldOfView = 55f;
             gameCamera.backgroundColor = new Color(0.12f, 0.16f, 0.19f);
             gameCamera.farClipPlane = 250f;
+            cameraObject.AddComponent<War1947.Input.RTSCameraController>();
             cameraObject.AddComponent<AudioListener>();
             RenderSettings.ambientLight = new Color(0.72f, 0.72f, 0.72f);
             GameObject lightObject = new GameObject("Skirmish Sun");
@@ -301,7 +302,7 @@ namespace War1947.Skirmish
             GUI.Label(new Rect(22, 16, Screen.width - 44, 32), "1947 WAR  |  SKIRMISH TEST");
             GUI.Label(new Rect(22, 48, Screen.width - 44, 28),
                 "PAKISTAN HQ: " + Mathf.CeilToInt(playerBase.health) + "     INDIA HQ: " + Mathf.CeilToInt(enemyBase.health));
-            GUI.Label(new Rect(22, 78, Screen.width - 44, 26), "Tap green infantry, then tap ground to move or red enemy to attack.");
+            GUI.Label(new Rect(22, 78, Screen.width - 44, 26), "Tap green infantry, tap ground to move, tap red enemy to attack. Two fingers: pan / pinch: zoom.");
             if (selected != null && selected.gameObject != null)
                 GUI.Label(new Rect(22, 108, Screen.width - 44, 26), selected.gameObject.name + "  HP: " + Mathf.CeilToInt(selected.health) + "/" + Mathf.CeilToInt(selected.maxHealth));
             if (finished)
