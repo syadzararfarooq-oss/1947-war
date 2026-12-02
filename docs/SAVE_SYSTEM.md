@@ -26,9 +26,10 @@
 ## Still required before calling save/load complete
 - Add save-slot UI, timestamps/preview, confirmation dialogs and autosave policy.
 - Assign stable unique IDs to every participant in every scene and runtime-spawned unit/building.
-- Ensure runtime-spawned objects are recreated before their saved state is restored; current manager restores only participants already present in the loaded scene.
+- Ensure runtime-spawned objects are recreated during scene initialization before the first frame after load; the manager now waits one frame after `sceneLoaded` before collecting participants. Objects spawned later than that still need an explicit readiness/restore integration.
 - Persist mission objectives, campaign unlocks, match settings, alliances and any other gameplay state not yet implementing `IGameSaveParticipant`.
 - Decide and implement what happens when a saved object no longer exists in a later game version.
+- Integrate `IGameSaveParticipant` into the procedural Skirmish prototype's runtime actors (currently the prototype actors are not yet persisted).
 - Unity compile, scene integration, save/load round-trip tests, app-restart tests and Android device QA.
 
 This is a source-code persistence foundation, not a verified in-game save menu or tested APK yet. Only components implementing `IGameSaveParticipant` are restored. Save IDs must be configured in Unity Inspector and must not be blank or duplicated.
