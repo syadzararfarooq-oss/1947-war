@@ -35,7 +35,7 @@ if not isinstance(manifest.get("dependencies"), dict):
     fail("Packages/manifest.json must contain a dependencies object")
 
 version = (ROOT / "ProjectSettings/ProjectVersion.txt").read_text(encoding="utf-8")
-if not re.search(r"^m_EditorVersion:\\s*2022\\.3\\.62f1\\s*$", version, re.MULTILINE):
+if not re.search(r"^m_EditorVersion:\s*2022\.3\.62f1\s*$", version, re.MULTILINE):
     fail("ProjectVersion.txt does not match the configured Unity 2022.3.62f1 build")
 
 builder = (ROOT / "Assets/Editor/SkirmishAndroidBuild.cs").read_text(encoding="utf-8")
