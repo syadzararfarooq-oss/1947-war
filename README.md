@@ -23,6 +23,7 @@ A mobile-first fictional real-time strategy game inspired by classic base-buildi
 - [x] Tap ground to issue move orders
 - [x] Starter RTS camera controller (two-finger pan/pinch; Editor mouse controls)
 - [x] Team resource bank and basic FIFO production queue scripts
+- [x] Capturable building ownership, Engineer capture interaction and finite resource node scripts
 - [x] Unit health and explicit-target combat starter scripts
 - [ ] Unity scene, prefabs, terrain and Android build settings
 - [ ] Device profiling and playtest
@@ -38,4 +39,4 @@ A mobile-first fictional real-time strategy game inspired by classic base-buildi
 8. Country directory and staged regional faction packs
 9. Advanced alliance options; multiplayer only after separate networking and QA gates
 
-Source scaffolding and game design specifications are committed. Camera, resource and production scripts are now added as code foundations; they are not yet wired into a Unity scene or validated by a Unity build. A verified APK requires Unity scene setup, Android build and device testing. No APK is claimed until those checks pass. Global Skirmish and all-country army content are planned specifications, not yet implemented gameplay.
+Source scaffolding and game design specifications are committed. Camera, resource, production, Engineer capture and resource-node scripts are now added as code foundations; they are not yet wired into a Unity scene or validated by a Unity build. A verified APK requires Unity scene setup, Android build and device testing. No APK is claimed until those checks pass. Global Skirmish and all-country army content are planned specifications, not yet implemented gameplay.
