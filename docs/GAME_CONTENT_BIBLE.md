@@ -49,31 +49,19 @@ Initial map pack:
 Each map needs a minimap, navigation bounds, spawn points, resource nodes, cover/obstacle placement, objective markers, AI navigation validation and mobile performance budget. Maps are fictional composites, not exact operational maps of real locations.
 
 ## Geographic map accuracy — Pakistan and India
-- The campaign world map must use a geographically accurate outline of Pakistan and India, with recognizable coastlines, major terrain regions, mountain ranges, deserts and river systems. Do not use a made-up continent or fictional national outlines.
+- If a future world/map screen uses real geography, use a geographically accurate outline of Pakistan and India, with recognizable coastlines, major terrain regions, mountain ranges, deserts and river systems.
 - Show recognizable physical geography at a strategic-game scale: the Indus river system and its plains, the Thar Desert, the Himalayan and Karakoram mountain regions, the northern highlands, the Arabian Sea coastline, the Rann of Kutch region, the Indo-Gangetic plains and the Ganges–Brahmaputra delta.
 - Add major cities and broad regional labels as map landmarks where appropriate; use accurate public geographic data and a consistent map projection. Keep labels readable on mobile.
 - Depict international boundaries carefully and neutrally. Where borders or territorial status are disputed, use a clearly marked neutral/disputed-area treatment rather than presenting a contested claim as universally settled.
-- Campaign missions should be placed in recognizable real geographic regions, but individual battlefields, bases, objectives and enemy positions are fictional gameplay layouts. Do not reproduce sensitive facility layouts, current military installations, live troop positions or operationally useful targeting detail.
-- Mission maps may simplify terrain for performance and fair RTS play, but must preserve the region's recognizable broad geography. The world map is geographically grounded; gameplay scenarios remain fictional and balanced.
+- Any future battlefield, base or objective remains a fictional gameplay layout. Do not reproduce sensitive facility layouts, current military installations, live troop positions or operationally useful targeting detail.
+- Future Skirmish maps may simplify terrain for performance and fair RTS play.
 - Use licensed/open geographic datasets and record the dataset, attribution, licence and map-projection details in the project documentation before shipping.
 
 ## Base building and economy
 Resources: Supplies and Power. Structures: Command HQ, Generator, Supply Depot, Barracks, Vehicle Factory, Radar Station, Repair Bay and defensive turret. Building requires placement validation, build radius, cost, construction time, health, selection UI and destruction state. Prevent placement overlap and out-of-bounds placement.
 
-## Campaign and missions
-### Campaign scope
-- Pakistan campaign: 20 missions.
-- India campaign: 20 missions.
-- Total: 40 missions, with separate faction campaigns, briefings, primary/optional objectives, failure/success conditions, unlocks and progression.
-- Full mission list and faction-specific unit names: [FACTIONS_AIR_FORCE_AND_20_MISSIONS.md](FACTIONS_AIR_FORCE_AND_20_MISSIONS.md).
-Missions should be fictional, objective-led and designed around gameplay challenges, not real-world political claims. Include difficulty levels, optional objectives, briefing, success/failure conditions and unlock rewards.
-
-## Mission length and pacing standard
-- Every one of the 40 campaign missions has a target of **15–20 minutes of active gameplay**. Briefing, loading screens and post-mission results do not count toward this target.
-- Use a flexible pacing arc: 2–3 minutes for opening/scouting and initial orders; 4–5 minutes for economy, base setup or first objective; 5–7 minutes for the main contest and enemy response; and 3–5 minutes for the final objective, extraction/hold or end-state. These are tuning guides, not forced timers.
-- Each mission must have enough meaningful objectives, enemy waves, reinforcements, travel distance and strategic decisions to reach the target without artificial waiting. Avoid long idle periods and avoid making a hard countdown the only source of duration.
-- Tutorial missions must teach controls in short steps while still providing a complete 15–20 minute mission. Optional objectives can add challenge but must not be required to reach the target duration.
-- Play-test each mission at normal difficulty; tune AI wave intervals, build times, resource availability and objective capture/hold times so a competent first-time player generally finishes in 15–20 minutes. Record actual median completion time during QA.
+## Future campaign / mission content
+No campaign mission count, faction-specific mission list, mission order or fixed mission-duration target is currently defined. The previous Pakistan and India 20-mission lists have been removed from the project plan. The immediate development scope remains Skirmish; any future story, campaign or mission format will be designed separately after that work is reviewed.
 
 ## AI opponent
 Implement staged AI: gather resources, build economy, produce counters, defend HQ, scout and attack on a readable cadence. Difficulty changes decision delay, resource efficiency and unit composition within fair limits. AI must not cheat by seeing hidden player units.
@@ -100,7 +88,7 @@ Create original UI sounds, faction themes, ambient map audio, unit acknowledgeme
 2. Economy/base: resources, construction, production queues and minimap.
 3. Factions/roster: faction visuals, infantry, vehicles, artillery and aircraft.
 4. Combat/AI: attacks, counters, effects, AI economy and waves.
-5. Maps/campaign: eight maps, forty campaign missions, objectives, saves and progression.
+5. Future content: additional maps and any story/mission structure to be defined later; keep current focus on Skirmish.
 6. Polish/release: UI/audio, optimization, Android build, device QA and release documentation.
 
 ## Special Forces and elite units
