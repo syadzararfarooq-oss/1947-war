@@ -125,3 +125,23 @@ Special Forces are rare, expensive, high-value RTS units with faction-specific v
 - Use abstract game effects only: temporary concealment from game AI, short map reveal, temporary movement/defence/accuracy modifiers and scripted objective interactions. Do not encode real-world infiltration, breaching, sabotage, targeting or weapons-use procedures.
 - All elite abilities need cooldowns, counters, clear telegraphing, accessibility settings and balance tests in both campaigns.
 
+## Engineer unit and structure-capture system
+Engineers are dedicated, lightly protected support units for construction support, repairs and strategic structure capture. They are available to both factions with faction-specific uniforms, portraits and voice acknowledgements (Pakistan: Urdu; India: Hindi).
+
+### Engineer actions
+- **Capture eligible enemy structures:** An Engineer can capture an eligible enemy or neutral production/support building (for example, Barracks, Vehicle Factory, Radar Station or Supply Depot) by reaching its in-game interaction zone and completing a visible capture interaction. Ownership changes only when the capture progress completes.
+- **Capture rules:** Show the target's capture status and ownership clearly. Capture takes time, can be interrupted, and requires the Engineer to remain in the interaction zone. A structure cannot be captured if it is marked non-capturable by the mission.
+- **Repair friendly structures:** Restore a friendly building's health over time, limited by resource cost and repair rate.
+- **Repair bridges and map utilities:** Restore designated damaged/disabled neutral gameplay objects where the mission allows it.
+- **Disable effect:** A mission-scripted, temporary disable interaction may pause an eligible structure's production or radar function for a short duration; it must be clearly telegraphed, reversible and balanced. Do not depict real-world sabotage methods.
+- **Rescue interaction:** In scripted missions, Engineers can help recover a stranded friendly squad or restore a disabled friendly support vehicle through a simple progress interaction.
+
+### Balance and feedback
+- Engineers have low combat strength and durability; protect them with other units.
+- Limit Engineer squad count and structure capture rate; add a resource cost or capture cooldown where needed for balance.
+- Captured buildings switch team colour, ownership marker, selection UI and production permissions. Their health and upgrade state follow explicit game rules; no instant free army duplication.
+- The original owner receives a clear notification when a structure changes hands. The new owner must meet any power/resource prerequisites before using advanced functions.
+- Engineers use distinct repair/capture animations, tool props, progress bars, sound cues and contextual action buttons.
+- Touch controls and Urdu/Hindi voice commands both support: select Engineers, capture the selected eligible building, repair selected friendly structure, cancel interaction. Voice orders must validate ownership, range and target eligibility; ambiguous targets require a player choice.
+- All capture/repair interactions are fictional game mechanics and do not represent real-world engineering, intrusion or sabotage instructions.
+
