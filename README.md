@@ -7,11 +7,12 @@ A mobile-first fictional real-time strategy game inspired by classic base-buildi
 - Platform: Android, optimized first for Redmi A5-class hardware (4 GB RAM)
 - Camera: top-down / isometric RTS
 - Controls: touch selection and tap-to-move
-- Initial playable factions: Pakistan and India as fictional game factions
+- Initial campaign factions: Pakistan and India as fictional game factions
 
 ## Game design
 - [Full Game Content Bible](docs/GAME_CONTENT_BIBLE.md): faction identities, uniforms, unit roster, fictionalized weapons and artillery, maps, base building, AI, and both campaign outlines.
 - [40-Mission Campaign & Faction Rosters](docs/FACTIONS_AIR_FORCE_AND_20_MISSIONS.md): 20 Pakistan missions + 20 India missions; each targets 15–20 minutes of active gameplay.
+- [Global Skirmish & Alliance Mode](docs/GLOBAL_SKIRMISH_AND_ALLIANCE_MODE.md): planned 195-country directory, customizable country-vs-country/team matches, alliance creation, AI allies, configurable diplomacy and HQ-destruction victory.
 - Geographic map direction: accurate Pakistan–India strategic geography and recognizable real regions; mission battlefields remain fictional game layouts.
 - [Project Plan](docs/PROJECT_PLAN.md): architecture, development phases and delivery principles.
 
@@ -30,5 +31,8 @@ A mobile-first fictional real-time strategy game inspired by classic base-buildi
 4. AI skirmish opponent and combat objectives
 5. Maps, campaign missions, UI, audio and progression
 6. Android optimization, QA and release
+7. Global Skirmish foundation and alliance/team play
+8. Country directory and staged regional faction packs
+9. Advanced alliance options; multiplayer only after separate networking and QA gates
 
-Source scaffolding and the initial game content specification are committed. A verified APK requires Unity scene setup, Android build and device testing. No APK is claimed until those checks pass.
+Source scaffolding and game design specifications are committed. A verified APK requires Unity scene setup, Android build and device testing. No APK is claimed until those checks pass. Global Skirmish and all-country army content are planned specifications, not yet implemented gameplay.
