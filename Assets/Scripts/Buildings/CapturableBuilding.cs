@@ -35,3 +35,4 @@ namespace War1947.Buildings
             OwnershipChanged?.Invoke(owner);
         }
     }
+}
