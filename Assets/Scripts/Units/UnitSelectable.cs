@@ -1,19 +1,31 @@
 using UnityEngine;
 using War1947.Core;
+using War1947.SaveSystem;
 
 namespace War1947.Units
 {
     [DisallowMultipleComponent]
-    public sealed class UnitSelectable : MonoBehaviour
+    public sealed class UnitSelectable : MonoBehaviour, IGameSaveParticipant
     {
+        [System.Serializable]
+        private sealed class SaveState
+        {
+            public Vector3 position;
+            public Quaternion rotation;
+            public Vector3 destination;
+            public bool hasDestination;
+        }
+
         [SerializeField] private TeamId team = TeamId.Pakistan;
         [SerializeField, Min(1f)] private float moveSpeed = 3.5f;
         [SerializeField] private Transform selectionIndicator;
+        [SerializeField] private string saveId;
         private Vector3 destination;
         private bool hasDestination;
 
         public TeamId Team => team;
         public bool IsSelected { get; private set; }
+        public string SaveId => saveId;
 
         private void Awake()
         {
@@ -45,6 +57,27 @@ namespace War1947.Units
                 transform.position = destination;
                 hasDestination = false;
             }
+        }
+
+        public string CaptureSaveState()
+        {
+            return JsonUtility.ToJson(new SaveState
+            {
+                position = transform.position,
+                rotation = transform.rotation,
+                destination = destination,
+                hasDestination = hasDestination
+            });
+        }
+
+        public void RestoreSaveState(string state)
+        {
+            SaveState data = JsonUtility.FromJson<SaveState>(state);
+            if (data == null) return;
+            transform.SetPositionAndRotation(data.position, data.rotation);
+            destination = data.destination;
+            hasDestination = data.hasDestination;
+            SetSelected(false);
         }
     }
 }
