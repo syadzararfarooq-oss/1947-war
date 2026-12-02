@@ -1,0 +1,273 @@
+using System.Collections.Generic;
+using UnityEngine;
+using War1947.Core;
+
+namespace War1947.Skirmish
+{
+    /// <summary>
+    /// Self-contained, procedural first-playable Skirmish prototype.
+    /// It creates a small test arena at runtime so no art assets or prefab wiring are required.
+    /// Replace this bootstrap with the production scene once the prototype has been validated.
+    /// </summary>
+    public sealed class SkirmishPlayablePrototype : MonoBehaviour
+    {
+        private sealed class Actor
+        {
+            public GameObject gameObject;
+            public TeamId team;
+            public float health;
+            public float maxHealth;
+            public float speed;
+            public float range;
+            public float damage;
+            public float cooldown;
+            public float nextShot;
+            public Vector3 destination;
+            public bool isBase;
+        }
+
+        private readonly List<Actor> actors = new List<Actor>();
+        private Actor selected;
+        private Actor playerBase;
+        private Actor enemyBase;
+        private float nextAiThink;
+        private bool finished;
+        private string result = "";
+        private Camera gameCamera;
+        private Material playerMaterial;
+        private Material enemyMaterial;
+        private Material groundMaterial;
+        private Material baseMaterial;
+        private Material selectedMaterial;
+        private const float ArenaHalfSize = 28f;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void AutoStart()
+        {
+            if (FindObjectOfType<SkirmishPlayablePrototype>() != null) return;
+            new GameObject("1947 WAR - Skirmish Prototype").AddComponent<SkirmishPlayablePrototype>();
+        }
+
+        private void Start()
+        {
+            Application.targetFrameRate = 30;
+            QualitySettings.vSyncCount = 0;
+            CreateMaterials();
+            CreateArena();
+            CreateCamera();
+            CreateMatch();
+        }
+
+        private void CreateMaterials()
+        {
+            playerMaterial = MakeMaterial(new Color(0.08f, 0.55f, 0.22f));
+            enemyMaterial = MakeMaterial(new Color(0.78f, 0.16f, 0.12f));
+            groundMaterial = MakeMaterial(new Color(0.35f, 0.39f, 0.29f));
+            baseMaterial = MakeMaterial(new Color(0.72f, 0.66f, 0.48f));
+            selectedMaterial = MakeMaterial(new Color(0.15f, 0.75f, 1f));
+        }
+
+        private Material MakeMaterial(Color color)
+        {
+            Shader shader = Shader.Find("Standard");
+            if (shader == null) shader = Shader.Find("Universal Render Pipeline/Lit");
+            Material material = new Material(shader);
+            material.color = color;
+            return material;
+        }
+
+        private void CreateArena()
+        {
+            GameObject ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            ground.name = "Skirmish Test Ground";
+            ground.transform.localScale = new Vector3(6f, 1f, 6f);
+            ground.GetComponent<Renderer>().material = groundMaterial;
+            ground.layer = 0;
+
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 p = i < 2 ? new Vector3(-ArenaHalfSize, 1f, (i == 0 ? -ArenaHalfSize : ArenaHalfSize))
+                                  : new Vector3(ArenaHalfSize, 1f, (i == 2 ? -ArenaHalfSize : ArenaHalfSize));
+                GameObject rock = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                rock.name = "Arena Boundary";
+                rock.transform.position = p;
+                rock.transform.localScale = new Vector3(2f, 2f, 2f);
+                rock.GetComponent<Renderer>().material = baseMaterial;
+            }
+        }
+
+        private void CreateCamera()
+        {
+            GameObject cameraObject = new GameObject("Skirmish Camera");
+            gameCamera = cameraObject.AddComponent<Camera>();
+            cameraObject.tag = "MainCamera";
+            cameraObject.transform.position = new Vector3(0f, 42f, -36f);
+            cameraObject.transform.rotation = Quaternion.Euler(48f, 0f, 0f);
+            gameCamera.fieldOfView = 55f;
+            gameCamera.backgroundColor = new Color(0.12f, 0.16f, 0.19f);
+            gameCamera.farClipPlane = 250f;
+            cameraObject.AddComponent<AudioListener>();
+            RenderSettings.ambientLight = new Color(0.72f, 0.72f, 0.72f);
+            GameObject lightObject = new GameObject("Skirmish Sun");
+            Light sun = lightObject.AddComponent<Light>();
+            sun.type = LightType.Directional;
+            sun.intensity = 1.1f;
+            lightObject.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+        }
+
+        private void CreateMatch()
+        {
+            playerBase = CreateActor("PAKISTAN HQ", TeamId.Pakistan, new Vector3(0f, 1.5f, -19f), true);
+            enemyBase = CreateActor("INDIA HQ", TeamId.India, new Vector3(0f, 1.5f, 19f), true);
+            CreateActor("Pakistan Infantry 1", TeamId.Pakistan, new Vector3(-4f, 0.7f, -13f), false);
+            CreateActor("Pakistan Infantry 2", TeamId.Pakistan, new Vector3(0f, 0.7f, -13f), false);
+            CreateActor("Pakistan Infantry 3", TeamId.Pakistan, new Vector3(4f, 0.7f, -13f), false);
+            CreateActor("India Infantry 1", TeamId.India, new Vector3(-4f, 0.7f, 13f), false);
+            CreateActor("India Infantry 2", TeamId.India, new Vector3(0f, 0.7f, 13f), false);
+            CreateActor("India Infantry 3", TeamId.India, new Vector3(4f, 0.7f, 13f), false);
+        }
+
+        private Actor CreateActor(string actorName, TeamId team, Vector3 position, bool isBase)
+        {
+            GameObject go = GameObject.CreatePrimitive(isBase ? PrimitiveType.Cube : PrimitiveType.Capsule);
+            go.name = actorName;
+            go.transform.position = position;
+            go.transform.localScale = isBase ? new Vector3(6f, 3f, 6f) : new Vector3(1.5f, 1.4f, 1.5f);
+            go.GetComponent<Renderer>().material = isBase ? baseMaterial : (team == TeamId.Pakistan ? playerMaterial : enemyMaterial);
+            Actor actor = new Actor
+            {
+                gameObject = go, team = team, isBase = isBase,
+                maxHealth = isBase ? 800f : 120f, health = isBase ? 800f : 120f,
+                speed = isBase ? 0f : 4.2f, range = isBase ? 0f : 7f,
+                damage = isBase ? 0f : 18f, cooldown = 1.1f,
+                destination = position
+            };
+            actors.Add(actor);
+            return actor;
+        }
+
+        private void Update()
+        {
+            if (finished) return;
+            HandlePlayerInput();
+            UpdateActors();
+            UpdateAi();
+            CheckVictory();
+        }
+
+        private void HandlePlayerInput()
+        {
+            if (!UnityEngine.Input.GetMouseButtonDown(0) || gameCamera == null) return;
+            Ray ray = gameCamera.ScreenPointToRay(UnityEngine.Input.mousePosition);
+            if (!Physics.Raycast(ray, out RaycastHit hit, 250f)) return;
+            Actor clicked = FindActor(hit.collider.gameObject);
+            if (clicked != null && clicked.team == TeamId.Pakistan && !clicked.isBase)
+            {
+                selected = clicked;
+                return;
+            }
+            if (selected != null && clicked != null && clicked.team == TeamId.India)
+            {
+                selected.destination = clicked.gameObject.transform.position;
+                return;
+            }
+            if (selected != null && hit.point.y < 2f)
+                selected.destination = new Vector3(hit.point.x, selected.gameObject.transform.position.y, hit.point.z);
+        }
+
+        private Actor FindActor(GameObject go)
+        {
+            foreach (Actor actor in actors)
+                if (actor.gameObject == go) return actor;
+            return null;
+        }
+
+        private void UpdateActors()
+        {
+            foreach (Actor actor in actors)
+            {
+                if (actor.gameObject == null || !actor.gameObject.activeSelf || actor.isBase) continue;
+                Actor target = FindNearestEnemy(actor);
+                if (target == null) continue;
+                float distance = Vector3.Distance(actor.gameObject.transform.position, target.gameObject.transform.position);
+                if (distance <= actor.range)
+                {
+                    if (Time.time >= actor.nextShot)
+                    {
+                        target.health = Mathf.Max(0f, target.health - actor.damage);
+                        actor.nextShot = Time.time + actor.cooldown;
+                        if (target.health <= 0f) target.gameObject.SetActive(false);
+                    }
+                }
+                else
+                {
+                    Vector3 goal = actor.destination;
+                    if (actor.team == TeamId.India || Vector3.Distance(goal, actor.gameObject.transform.position) < 1f)
+                        goal = target.gameObject.transform.position;
+                    Vector3 next = Vector3.MoveTowards(actor.gameObject.transform.position, goal, actor.speed * Time.deltaTime);
+                    actor.gameObject.transform.position = new Vector3(next.x, actor.gameObject.transform.position.y, next.z);
+                }
+            }
+        }
+
+        private Actor FindNearestEnemy(Actor actor)
+        {
+            Actor nearest = null;
+            float best = float.MaxValue;
+            foreach (Actor candidate in actors)
+            {
+                if (candidate.team == actor.team || candidate.gameObject == null || !candidate.gameObject.activeSelf) continue;
+                float d = (candidate.gameObject.transform.position - actor.gameObject.transform.position).sqrMagnitude;
+                if (d < best) { best = d; nearest = candidate; }
+            }
+            return nearest;
+        }
+
+        private void UpdateAi()
+        {
+            if (Time.time < nextAiThink) return;
+            nextAiThink = Time.time + 1.5f;
+            foreach (Actor actor in actors)
+                if (actor.team == TeamId.India && !actor.isBase && actor.gameObject.activeSelf)
+                    actor.destination = playerBase.gameObject.transform.position;
+        }
+
+        private void CheckVictory()
+        {
+            if (playerBase.health <= 0f || enemyBase.health <= 0f)
+            {
+                finished = true;
+                result = playerBase.health <= 0f && enemyBase.health <= 0f ? "DRAW" :
+                         (enemyBase.health <= 0f ? "PAKISTAN WINS!" : "INDIA WINS!");
+            }
+        }
+
+        private void OnGUI()
+        {
+            GUI.skin.label.fontSize = Mathf.Max(16, Screen.height / 38);
+            GUI.skin.button.fontSize = Mathf.Max(16, Screen.height / 42);
+            GUI.Box(new Rect(10, 10, Screen.width - 20, 104), "");
+            GUI.Label(new Rect(22, 16, Screen.width - 44, 32), "1947 WAR  |  SKIRMISH TEST");
+            GUI.Label(new Rect(22, 48, Screen.width - 44, 28),
+                "PAKISTAN HQ: " + Mathf.CeilToInt(playerBase.health) + "     INDIA HQ: " + Mathf.CeilToInt(enemyBase.health));
+            GUI.Label(new Rect(22, 78, Screen.width - 44, 26), "Select green infantry, then tap ground or a red enemy.");
+            if (finished)
+            {
+                GUI.Box(new Rect(Screen.width * 0.18f, Screen.height * 0.38f, Screen.width * 0.64f, 120), result);
+                if (GUI.Button(new Rect(Screen.width * 0.35f, Screen.height * 0.38f + 65, Screen.width * 0.3f, 42), "RESTART"))
+                    UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
+            }
+            else if (GUI.Button(new Rect(Screen.width - 150, Screen.height - 68, 138, 54), "RESET MATCH"))
+                UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
+        }
+
+        private void OnDestroy()
+        {
+            if (playerMaterial != null) Destroy(playerMaterial);
+            if (enemyMaterial != null) Destroy(enemyMaterial);
+            if (groundMaterial != null) Destroy(groundMaterial);
+            if (baseMaterial != null) Destroy(baseMaterial);
+            if (selectedMaterial != null) Destroy(selectedMaterial);
+        }
+    }
+}
