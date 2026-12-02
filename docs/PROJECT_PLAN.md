@@ -78,3 +78,31 @@ A voice-command layer supplements touch controls; it never removes the standard 
 - Every voice action can also be performed with touch controls.
 - Faction acknowledgements use Urdu for Pakistan and Hindi for India.
 
+
+
+## Phase 7 — Global Skirmish foundation and alliances
+- Add an offline Skirmish entry point using the existing Pakistan and India factions first.
+- Build match setup for country slots, team assignment, map selection, AI difficulty, starting resources, fog of war and unit caps.
+- Implement HQ-destruction victory, defeat, draw, surrender and results summary.
+- Add team/Alliance data model, alliance leader, AI allies, team colours and shared victory state.
+- Add tests for team assignment, elimination, simultaneous HQ destruction, ally loss and match result resolution.
+
+## Phase 8 — Global country directory and staged faction packs
+- Create a searchable, region-filtered directory targeting 195 country entries with country codes, flag asset attribution and explicit content-completeness status.
+- Do not label a country as a fully playable army until its roster, models, UI, localization, source notes, balance and tests are ready.
+- Keep Pakistan and India as the first playable factions; add further countries in small regional packs with respectful, source-verified content.
+- Reuse balanced strategic unit archetypes where needed; country-specific cosmetic and voice content is added only when assets and localization are ready.
+
+## Phase 9 — Advanced alliances and optional multiplayer
+- Add opt-in shared vision, capped resource transfers and contextual support requests.
+- Add optional custom-match betrayal/diplomacy rules, disabled by default.
+- Keep Solo vs AI fully offline.
+- Treat multiplayer as a separate release gate requiring authoritative server validation, reconnect handling, privacy/security review and network QA. Do not claim multiplayer is ready before those checks pass.
+
+### Global Skirmish acceptance gates
+- A complete match can be configured and played offline using the initial factions.
+- Team victory and defeat resolve correctly when the required HQs are destroyed.
+- AI allies follow fair fog-of-war and economy rules and do not receive hidden information or free resources.
+- Country directory entries clearly distinguish identity metadata from completed playable rosters.
+- All match sizes and visual settings are profiled against the Redmi A5 target; unsupported configurations are blocked with a clear explanation.
+- Each phase is marked complete only after code, assets, automated tests and manual play/device checks pass.
