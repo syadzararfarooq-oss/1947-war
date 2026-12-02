@@ -1,7 +1,7 @@
 # 1947 WAR — Skirmish-First Development Scope
 
 ## Scope decision
-The immediate development target is **Skirmish mode only**. The Pakistan 20-mission campaign and India 20-mission campaign are deferred from the active build scope; they are not deleted from the design archive. Do not spend current implementation time creating campaign mission levels, cinematics or campaign progression until Skirmish reaches its first playable acceptance gate.
+The immediate development target is **Skirmish mode only**. The previous Pakistan and India 20-mission campaign lists have been removed from the project plan. No replacement campaign or mission count is defined yet. Do not create campaign levels, cinematics or campaign progression until the user decides on a new direction after Skirmish testing.
 
 ## First playable Skirmish target
 - Offline Solo vs AI; no account or internet required.
