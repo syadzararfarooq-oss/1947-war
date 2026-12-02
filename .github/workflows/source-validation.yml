@@ -1,0 +1,38 @@
+name: 1947 WAR Source Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - "Assets/**"
+      - "Packages/**"
+      - "ProjectSettings/**"
+      - "tools/**"
+      - ".github/workflows/source-validation.yml"
+  pull_request:
+    paths:
+      - "Assets/**"
+      - "Packages/**"
+      - "ProjectSettings/**"
+      - "tools/**"
+      - ".github/workflows/source-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Unity project structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run dependency-free source checks
+        run: python tools/validate_project.py
