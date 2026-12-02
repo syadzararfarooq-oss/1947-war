@@ -25,6 +25,7 @@ namespace War1947.Skirmish
             public Vector3 destination;
             public bool isBase;
             public Material originalMaterial;
+            public GameObject selectionRing;
         }
 
         private readonly List<Actor> actors = new List<Actor>();
