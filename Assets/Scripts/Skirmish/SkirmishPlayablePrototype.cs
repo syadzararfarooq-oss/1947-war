@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using War1947.Core;
+using War1947.SaveSystem;
 
 namespace War1947.Skirmish
 {
@@ -9,8 +10,30 @@ namespace War1947.Skirmish
     /// It creates a small test arena at runtime so no art assets or prefab wiring are required.
     /// Replace this bootstrap with the production scene once the prototype has been validated.
     /// </summary>
-    public sealed class SkirmishPlayablePrototype : MonoBehaviour
+    public sealed class SkirmishPlayablePrototype : MonoBehaviour, IGameSaveParticipant
     {
+        [System.Serializable]
+        private sealed class ActorSaveData
+        {
+            public string id;
+            public Vector3 position;
+            public Vector3 destination;
+            public float health;
+            public float nextShot;
+            public bool active;
+            public string targetId;
+        }
+
+        [System.Serializable]
+        private sealed class MatchSaveData
+        {
+            public bool finished;
+            public string result;
+            public float nextAiThink;
+            public string selectedId;
+            public List<ActorSaveData> actors = new List<ActorSaveData>();
+        }
+
         private sealed class Actor
         {
             public GameObject gameObject;
@@ -335,6 +358,79 @@ namespace War1947.Skirmish
             }
             else if (GUI.Button(new Rect(Screen.width - 150, Screen.height - 68, 138, 54), "RESET MATCH"))
                 UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
+        }
+
+
+        public string SaveId => "skirmish.prototype.match.v1";
+
+        public string CaptureSaveState()
+        {
+            MatchSaveData data = new MatchSaveData
+            {
+                finished = finished,
+                result = result,
+                nextAiThink = nextAiThink,
+                selectedId = selected != null && selected.gameObject != null ? selected.gameObject.name : ""
+            };
+            foreach (Actor actor in actors)
+            {
+                if (actor.gameObject == null) continue;
+                data.actors.Add(new ActorSaveData
+                {
+                    id = actor.gameObject.name,
+                    position = actor.gameObject.transform.position,
+                    destination = actor.destination,
+                    health = actor.health,
+                    nextShot = actor.nextShot,
+                    active = actor.gameObject.activeSelf,
+                    targetId = actor.attackTarget != null && actor.attackTarget.gameObject != null
+                        ? actor.attackTarget.gameObject.name : ""
+                });
+            }
+            return JsonUtility.ToJson(data);
+        }
+
+        public void RestoreSaveState(string state)
+        {
+            if (string.IsNullOrWhiteSpace(state)) return;
+            MatchSaveData data;
+            try { data = JsonUtility.FromJson<MatchSaveData>(state); }
+            catch (System.Exception exception)
+            {
+                Debug.LogError("Skirmish save data is invalid: " + exception.Message);
+                return;
+            }
+            if (data == null || data.actors == null) return;
+
+            Dictionary<string, Actor> byId = new Dictionary<string, Actor>();
+            foreach (Actor actor in actors)
+                if (actor.gameObject != null) byId[actor.gameObject.name] = actor;
+
+            foreach (ActorSaveData saved in data.actors)
+            {
+                if (saved == null || !byId.TryGetValue(saved.id, out Actor actor)) continue;
+                actor.gameObject.transform.position = saved.position;
+                actor.destination = saved.destination;
+                actor.health = Mathf.Clamp(saved.health, 0f, actor.maxHealth);
+                actor.nextShot = saved.nextShot;
+                actor.gameObject.SetActive(saved.active);
+                actor.attackTarget = null;
+            }
+
+            foreach (ActorSaveData saved in data.actors)
+            {
+                if (saved == null || string.IsNullOrEmpty(saved.targetId) ||
+                    !byId.TryGetValue(saved.id, out Actor actor) ||
+                    !byId.TryGetValue(saved.targetId, out Actor target)) continue;
+                actor.attackTarget = target;
+            }
+
+            finished = data.finished;
+            result = data.result ?? "";
+            nextAiThink = data.nextAiThink;
+            SetSelectedActor(null);
+            if (!string.IsNullOrEmpty(data.selectedId) && byId.TryGetValue(data.selectedId, out Actor restoredSelection))
+                SetSelectedActor(restoredSelection);
         }
 
         private void OnDestroy()
