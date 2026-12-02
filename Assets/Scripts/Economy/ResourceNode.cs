@@ -30,3 +30,4 @@ namespace War1947.Economy
             if (data != null) remainingAmount = Mathf.Max(0, data.remainingAmount);
         }
     }
+}
