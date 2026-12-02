@@ -18,10 +18,10 @@ Touch-first top-down/isometric RTS: gather resources, construct a base, produce 
 6. Test scene and Android profiling.
 
 ## Phase 2 — Economy and base
-Resource nodes, harvesters, headquarters, power, production buildings, placement validation and queues.
+Resource nodes, harvesters, headquarters, power, production buildings, placement validation and queues; implement Engineers for eligible enemy/neutral building capture, friendly structure repair and mission-enabled bridge repair.
 
 ## Phase 3 — Unit roster
-Fictionalized faction rosters, infantry/vehicle/air roles, costs, counters and upgrades; add elite Special Forces units (Pakistan SSG; India Para SF, MARCOS and NSG) with unique uniforms, animations, voice lines and balanced abstract abilities.
+Fictionalized faction rosters, infantry/vehicle/air roles, costs, counters and upgrades; add Engineers with capture/repair interactions and elite Special Forces units (Pakistan SSG; India Para SF, MARCOS and NSG) with unique uniforms, animations, voice lines and balanced abstract abilities.
 
 ## Phase 4 — Opponent AI
 Difficulty profiles, scouting, economy, attack waves and readable telegraphing.
