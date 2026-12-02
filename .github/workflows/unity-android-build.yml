@@ -42,7 +42,7 @@ jobs:
           unityVersion: 2022.3.62f1
           buildName: 1947-WAR
           buildsPath: build
-          buildMethod: UnityEditor.BuildPipeline.BuildPlayer
+          buildMethod: War1947.EditorTools.SkirmishAndroidBuild.BuildAndroid
           allowDirtyBuild: true
 
       - name: Upload Android build output
