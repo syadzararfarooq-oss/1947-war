@@ -72,6 +72,12 @@ namespace War1947.Skirmish
         {
             Shader shader = Shader.Find("Standard");
             if (shader == null) shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) shader = Shader.Find("Sprites/Default");
+            if (shader == null)
+            {
+                Debug.LogError("1947 WAR: No supported shader was found. Assign a render pipeline shader.");
+                return new Material(Shader.Find("Hidden/InternalErrorShader"));
+            }
             Material material = new Material(shader);
             material.color = color;
             return material;
@@ -144,6 +150,18 @@ namespace War1947.Skirmish
                 damage = isBase ? 0f : 18f, cooldown = 1.1f,
                 destination = position, originalMaterial = factionMaterial
             };
+            if (!isBase)
+            {
+                GameObject ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                ring.name = actorName + " - Selection Ring";
+                ring.transform.localScale = new Vector3(1.9f, 0.035f, 1.9f);
+                ring.transform.position = new Vector3(position.x, 0.08f, position.z);
+                ring.GetComponent<Renderer>().material = selectedMaterial;
+                Collider ringCollider = ring.GetComponent<Collider>();
+                if (ringCollider != null) ringCollider.enabled = false;
+                ring.SetActive(false);
+                actor.selectionRing = ring;
+            }
             actors.Add(actor);
             return actor;
         }
@@ -151,6 +169,11 @@ namespace War1947.Skirmish
         private void Update()
         {
             if (finished) return;
+            if (selected != null && selected.gameObject != null && selected.selectionRing != null)
+            {
+                Vector3 p = selected.gameObject.transform.position;
+                selected.selectionRing.transform.position = new Vector3(p.x, 0.08f, p.z);
+            }
             HandlePlayerInput();
             UpdateActors();
             UpdateAi();
@@ -262,6 +285,8 @@ namespace War1947.Skirmish
             if (playerBase.health <= 0f || enemyBase.health <= 0f)
             {
                 finished = true;
+                if (selected != null && selected.selectionRing != null)
+                    selected.selectionRing.SetActive(false);
                 result = playerBase.health <= 0f && enemyBase.health <= 0f ? "DRAW" :
                          (enemyBase.health <= 0f ? "PAKISTAN WINS!" : "INDIA WINS!");
             }
