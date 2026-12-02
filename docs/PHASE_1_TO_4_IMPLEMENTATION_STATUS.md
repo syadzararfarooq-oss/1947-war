@@ -30,13 +30,13 @@ This file separates committed source code and design specifications from feature
 - Capturable-building ownership and Engineer capture interaction.
 
 ### Still required
-- Harvester/resource collection loop and economy UI.
-- Building placement preview, collision/terrain validation and construction lifecycle.
+- Economy UI and resource/harvester scene wiring.
+- Construction prefab wiring, progress UI, and validation of completed-building colliders/visuals.
 - Production building/prefab wiring, queue UI and spawn-point validation.
 - Engineer repair and mission-enabled bridge-repair integration.
 - Automated and in-scene economy/capture tests.
 
-**Status:** Core component prototypes committed; complete base-building gameplay pending.
+**Status:** Core component prototypes committed (including harvester collection, placement validation and construction lifecycle); complete base-building gameplay and scene integration pending.
 
 ## Phase 3 — Faction and unit roster
 
@@ -69,3 +69,19 @@ This file separates committed source code and design specifications from feature
 ## Cross-phase release gate
 
 Do not mark any phase 100% complete until its scene/prefab wiring, compile checks, automated tests where practical, manual gameplay checks and target-device checks have passed. No APK is considered ready until an Android build is produced and tested on the Redmi A5.
+
+## Cloud build readiness (free-first)
+
+### Repository checks
+- Unity C# source files and design documents are present in this repository.
+- A Unity project scaffold is not yet present: `ProjectSettings/ProjectVersion.txt`, `Packages/manifest.json`, scenes, and prefab assets are absent from the current repository tree.
+- Therefore a Unity Editor compile or Android APK build cannot yet be launched reliably from GitHub Actions.
+
+### Required before cloud Android build
+1. Create/commit a complete Unity LTS project scaffold and record its exact Editor version.
+2. Add Android Build Support (SDK/NDK + OpenJDK) in the Unity build environment.
+3. Configure a Unity Personal license through the user's own Unity account using GitHub Actions secrets or a supported license-file flow. Never commit license files, passwords, or API keys.
+4. Add a GameCI workflow pinned to compatible action versions, then run compile/test/build jobs and retain the APK as a workflow artifact.
+5. Check GitHub Actions free-minute/storage limits before repeated builds; no paid service is assumed.
+
+**Cloud-build status:** Planning/documentation only. No Unity license has been activated, no cloud build has run, and no APK exists.
