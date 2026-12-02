@@ -3,6 +3,7 @@ using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace War1947.EditorTools
 {
@@ -50,12 +51,29 @@ namespace War1947.EditorTools
                 AssetDatabase.CreateFolder("Assets", "Scenes");
 
             if (!File.Exists(ScenePath))
-            {
-                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-                var bootstrap = new GameObject("Skirmish Runtime Bootstrap");
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            else
+                EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+
+            // The save manager must exist in the built scene before gameplay starts.
+            // It persists across scene reloads and restores the Skirmish participant.
+            War1947.Skirmish.SkirmishPlayablePrototype prototype =
+                Object.FindObjectOfType<War1947.Skirmish.SkirmishPlayablePrototype>();
+
+            GameObject bootstrap = prototype != null
+                ? prototype.gameObject
+                : GameObject.Find("Skirmish Runtime Bootstrap");
+
+            if (bootstrap == null)
+                bootstrap = new GameObject("Skirmish Runtime Bootstrap");
+
+            if (bootstrap.GetComponent<War1947.SaveSystem.SaveGameManager>() == null)
+                bootstrap.AddComponent<War1947.SaveSystem.SaveGameManager>();
+
+            if (bootstrap.GetComponent<War1947.Skirmish.SkirmishPlayablePrototype>() == null)
                 bootstrap.AddComponent<War1947.Skirmish.SkirmishPlayablePrototype>();
-                EditorSceneManager.SaveScene(scene, ScenePath);
-            }
+
+            EditorSceneManager.SaveScene(SceneManager.GetActiveScene(), ScenePath);
 
             EditorBuildSettings.scenes = new[]
             {
