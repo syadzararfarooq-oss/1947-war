@@ -6,20 +6,24 @@ namespace War1947.Units
 {
     /// <summary>Hold an engineer near an eligible structure to capture it over time.</summary>
     [DisallowMultipleComponent]
+    [RequireComponent(typeof(UnitSelectable))]
     public sealed class EngineerCapture : MonoBehaviour
     {
-        [SerializeField] private TeamId team = TeamId.Pakistan;
+        private UnitSelectable unit;
+        private TeamId Team => unit != null ? unit.Team : TeamId.Neutral;
         [SerializeField, Min(0.5f)] private float captureRange = 2.5f;
         [SerializeField, Min(1f)] private float secondsToCapture = 8f;
         private CapturableBuilding target;
         private float progress;
+
+        private void Awake() { unit = GetComponent<UnitSelectable>(); }
 
         public float Progress => Mathf.Clamp01(progress / secondsToCapture);
         public bool IsCapturing => target != null;
 
         public bool BeginCapture(CapturableBuilding building)
         {
-            if (building == null || !building.CanBeCapturedBy(team) ||
+            if (building == null || !building.CanBeCapturedBy(Team) ||
                 Vector3.Distance(transform.position, building.transform.position) > captureRange)
                 return false;
             target = building;
@@ -36,7 +40,7 @@ namespace War1947.Units
         private void Update()
         {
             if (target == null) return;
-            if (!target.CanBeCapturedBy(team) ||
+            if (!target.CanBeCapturedBy(Team) ||
                 Vector3.Distance(transform.position, target.transform.position) > captureRange)
             {
                 CancelCapture();
@@ -46,7 +50,7 @@ namespace War1947.Units
             progress += Time.deltaTime;
             if (progress >= secondsToCapture)
             {
-                target.TrySetOwner(team);
+                target.TrySetOwner(Team);
                 CancelCapture();
             }
         }
