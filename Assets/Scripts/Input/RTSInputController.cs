@@ -1,14 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
+using War1947.Core;
 using War1947.Units;
 
 namespace War1947.Input
 {
-    /// <summary>Prototype controls: tap a unit to select; tap ground to move it.</summary>
+    /// <summary>Prototype controls: select friendly units; tap ground to move them.</summary>
     [DisallowMultipleComponent]
     public sealed class RTSInputController : MonoBehaviour
     {
         [SerializeField] private Camera worldCamera;
+        [SerializeField] private TeamId playerTeam = TeamId.Pakistan;
         [SerializeField] private LayerMask unitMask = ~0;
         [SerializeField] private LayerMask groundMask = ~0;
         [SerializeField] private float dragThresholdPixels = 18f;
@@ -46,12 +48,20 @@ namespace War1947.Input
             if (Physics.Raycast(ray, out RaycastHit unitHit, 500f, unitMask))
             {
                 UnitSelectable unit = unitHit.collider.GetComponentInParent<UnitSelectable>();
-                if (unit != null) { ClearSelection(); AddSelection(unit); return; }
+                if (unit != null && unit.Team == playerTeam)
+                {
+                    ClearSelection();
+                    AddSelection(unit);
+                    return;
+                }
             }
+
+            RemoveInvalidSelections();
             if (selectedUnits.Count == 0) return;
             if (Physics.Raycast(ray, out RaycastHit groundHit, 500f, groundMask))
                 foreach (UnitSelectable unit in selectedUnits)
-                    if (unit != null) unit.IssueMoveOrder(groundHit.point);
+                    if (unit != null && unit.Team == playerTeam)
+                        unit.IssueMoveOrder(groundHit.point);
         }
 
         private void SelectInScreenRect(Vector2 start, Vector2 end)
@@ -60,6 +70,7 @@ namespace War1947.Input
             Rect rect = Rect.MinMaxRect(Mathf.Min(start.x, end.x), Mathf.Min(start.y, end.y), Mathf.Max(start.x, end.x), Mathf.Max(start.y, end.y));
             foreach (UnitSelectable unit in FindObjectsOfType<UnitSelectable>())
             {
+                if (unit == null || unit.Team != playerTeam) continue;
                 Vector3 screen = worldCamera.WorldToScreenPoint(unit.transform.position);
                 if (screen.z > 0f && rect.Contains(screen, true)) AddSelection(unit);
             }
@@ -67,9 +78,14 @@ namespace War1947.Input
 
         private void AddSelection(UnitSelectable unit)
         {
-            if (unit == null || selectedUnits.Contains(unit)) return;
+            if (unit == null || unit.Team != playerTeam || selectedUnits.Contains(unit)) return;
             selectedUnits.Add(unit);
             unit.SetSelected(true);
+        }
+
+        private void RemoveInvalidSelections()
+        {
+            selectedUnits.RemoveAll(unit => unit == null || unit.Team != playerTeam);
         }
 
         private void ClearSelection()
