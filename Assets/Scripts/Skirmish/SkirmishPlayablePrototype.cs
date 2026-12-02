@@ -26,6 +26,7 @@ namespace War1947.Skirmish
             public bool isBase;
             public Material originalMaterial;
             public GameObject selectionRing;
+            public Actor attackTarget;
         }
 
         private readonly List<Actor> actors = new List<Actor>();
@@ -211,11 +212,15 @@ namespace War1947.Skirmish
             }
             if (selected != null && clicked != null && clicked.team == TeamId.India)
             {
+                selected.attackTarget = clicked;
                 selected.destination = clicked.gameObject.transform.position;
                 return;
             }
             if (selected != null && hit.point.y < 2f)
+            {
+                selected.attackTarget = null;
                 selected.destination = new Vector3(hit.point.x, selected.gameObject.transform.position.y, hit.point.z);
+            }
         }
 
         private void SetSelectedActor(Actor actor)
@@ -239,7 +244,12 @@ namespace War1947.Skirmish
             foreach (Actor actor in actors)
             {
                 if (actor.gameObject == null || !actor.gameObject.activeSelf || actor.isBase) continue;
-                Actor target = FindNearestEnemy(actor);
+                Actor target = actor.attackTarget;
+                if (target == null || target.gameObject == null || !target.gameObject.activeSelf || target.team == actor.team)
+                {
+                    actor.attackTarget = null;
+                    target = FindNearestEnemy(actor);
+                }
                 if (target == null) continue;
                 float distance = Vector3.Distance(actor.gameObject.transform.position, target.gameObject.transform.position);
                 if (distance <= actor.range)
@@ -254,7 +264,7 @@ namespace War1947.Skirmish
                 else
                 {
                     Vector3 goal = actor.destination;
-                    if (actor.team == TeamId.India || Vector3.Distance(goal, actor.gameObject.transform.position) < 1f)
+                    if (actor.attackTarget != null || actor.team == TeamId.India || Vector3.Distance(goal, actor.gameObject.transform.position) < 1f)
                         goal = target.gameObject.transform.position;
                     Vector3 next = Vector3.MoveTowards(actor.gameObject.transform.position, goal, actor.speed * Time.deltaTime);
                     actor.gameObject.transform.position = new Vector3(next.x, actor.gameObject.transform.position.y, next.z);
