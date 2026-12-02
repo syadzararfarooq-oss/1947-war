@@ -187,7 +187,9 @@ namespace War1947.Skirmish
             if (gameCamera == null) return;
             Vector2 pointer;
             bool pressed = false;
-            if (UnityEngine.Input.touchCount > 0)
+            // Two-finger input is reserved for camera pan/zoom; do not issue accidental unit orders.
+            if (UnityEngine.Input.touchCount > 1) return;
+            if (UnityEngine.Input.touchCount == 1)
             {
                 Touch touch = UnityEngine.Input.GetTouch(0);
                 pressed = touch.phase == TouchPhase.Began;
