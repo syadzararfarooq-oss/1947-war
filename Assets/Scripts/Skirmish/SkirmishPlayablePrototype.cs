@@ -225,11 +225,21 @@ namespace War1947.Skirmish
 
         private void SetSelectedActor(Actor actor)
         {
-            if (selected != null && selected.gameObject != null)
-                selected.gameObject.GetComponent<Renderer>().material = selected.originalMaterial;
+            if (selected != null)
+            {
+                if (selected.gameObject != null)
+                    selected.gameObject.GetComponent<Renderer>().material = selected.originalMaterial;
+                if (selected.selectionRing != null)
+                    selected.selectionRing.SetActive(false);
+            }
+
             selected = actor;
             if (selected != null && selected.gameObject != null)
+            {
                 selected.gameObject.GetComponent<Renderer>().material = selectedMaterial;
+                if (selected.selectionRing != null)
+                    selected.selectionRing.SetActive(true);
+            }
         }
 
         private Actor FindActor(GameObject go)
