@@ -24,6 +24,7 @@ namespace War1947.Skirmish
             public float nextShot;
             public Vector3 destination;
             public bool isBase;
+            public Material originalMaterial;
         }
 
         private readonly List<Actor> actors = new List<Actor>();
@@ -133,14 +134,15 @@ namespace War1947.Skirmish
             go.name = actorName;
             go.transform.position = position;
             go.transform.localScale = isBase ? new Vector3(6f, 3f, 6f) : new Vector3(1.5f, 1.4f, 1.5f);
-            go.GetComponent<Renderer>().material = isBase ? baseMaterial : (team == TeamId.Pakistan ? playerMaterial : enemyMaterial);
+            Material factionMaterial = isBase ? baseMaterial : (team == TeamId.Pakistan ? playerMaterial : enemyMaterial);
+            go.GetComponent<Renderer>().material = factionMaterial;
             Actor actor = new Actor
             {
                 gameObject = go, team = team, isBase = isBase,
                 maxHealth = isBase ? 800f : 120f, health = isBase ? 800f : 120f,
                 speed = isBase ? 0f : 4.2f, range = isBase ? 0f : 7f,
                 damage = isBase ? 0f : 18f, cooldown = 1.1f,
-                destination = position
+                destination = position, originalMaterial = factionMaterial
             };
             actors.Add(actor);
             return actor;
@@ -157,13 +159,27 @@ namespace War1947.Skirmish
 
         private void HandlePlayerInput()
         {
-            if (!UnityEngine.Input.GetMouseButtonDown(0) || gameCamera == null) return;
-            Ray ray = gameCamera.ScreenPointToRay(UnityEngine.Input.mousePosition);
+            if (gameCamera == null) return;
+            Vector2 pointer;
+            bool pressed = false;
+            if (UnityEngine.Input.touchCount > 0)
+            {
+                Touch touch = UnityEngine.Input.GetTouch(0);
+                pressed = touch.phase == TouchPhase.Began;
+                pointer = touch.position;
+            }
+            else
+            {
+                pressed = UnityEngine.Input.GetMouseButtonDown(0);
+                pointer = UnityEngine.Input.mousePosition;
+            }
+            if (!pressed) return;
+            Ray ray = gameCamera.ScreenPointToRay(pointer);
             if (!Physics.Raycast(ray, out RaycastHit hit, 250f)) return;
             Actor clicked = FindActor(hit.collider.gameObject);
             if (clicked != null && clicked.team == TeamId.Pakistan && !clicked.isBase)
             {
-                selected = clicked;
+                SetSelectedActor(clicked);
                 return;
             }
             if (selected != null && clicked != null && clicked.team == TeamId.India)
@@ -173,6 +189,15 @@ namespace War1947.Skirmish
             }
             if (selected != null && hit.point.y < 2f)
                 selected.destination = new Vector3(hit.point.x, selected.gameObject.transform.position.y, hit.point.z);
+        }
+
+        private void SetSelectedActor(Actor actor)
+        {
+            if (selected != null && selected.gameObject != null)
+                selected.gameObject.GetComponent<Renderer>().material = selected.originalMaterial;
+            selected = actor;
+            if (selected != null && selected.gameObject != null)
+                selected.gameObject.GetComponent<Renderer>().material = selectedMaterial;
         }
 
         private Actor FindActor(GameObject go)
@@ -246,11 +271,13 @@ namespace War1947.Skirmish
         {
             GUI.skin.label.fontSize = Mathf.Max(16, Screen.height / 38);
             GUI.skin.button.fontSize = Mathf.Max(16, Screen.height / 42);
-            GUI.Box(new Rect(10, 10, Screen.width - 20, 104), "");
+            GUI.Box(new Rect(10, 10, Screen.width - 20, 140), "");
             GUI.Label(new Rect(22, 16, Screen.width - 44, 32), "1947 WAR  |  SKIRMISH TEST");
             GUI.Label(new Rect(22, 48, Screen.width - 44, 28),
                 "PAKISTAN HQ: " + Mathf.CeilToInt(playerBase.health) + "     INDIA HQ: " + Mathf.CeilToInt(enemyBase.health));
-            GUI.Label(new Rect(22, 78, Screen.width - 44, 26), "Select green infantry, then tap ground or a red enemy.");
+            GUI.Label(new Rect(22, 78, Screen.width - 44, 26), "Tap green infantry, then tap ground to move or red enemy to attack.");
+            if (selected != null && selected.gameObject != null)
+                GUI.Label(new Rect(22, 108, Screen.width - 44, 26), selected.gameObject.name + "  HP: " + Mathf.CeilToInt(selected.health) + "/" + Mathf.CeilToInt(selected.maxHealth));
             if (finished)
             {
                 GUI.Box(new Rect(Screen.width * 0.18f, Screen.height * 0.38f, Screen.width * 0.64f, 120), result);
